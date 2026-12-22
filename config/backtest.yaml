@@ -1,0 +1,35 @@
+mode: BACKTEST
+
+backtest:
+  initial_equity: "10000"
+  # Snapshot of today's exchange filters (2026-12-22). Older rules were not identical.
+  filters:
+    BTCUSDT: {tick: "0.01", step: "0.00001", min_qty: "0.00001", min_notional: "5"}
+    ETHUSDT: {tick: "0.01", step: "0.0001", min_qty: "0.0001", min_notional: "5"}
+
+walk_forward:
+  holdout_pct: "0.20"
+  in_sample_months: 24
+  out_of_sample_months: 6
+  min_folds: 8
+  max_combinations: 30
+  max_workers: 6
+  min_in_sample_trades: 15
+  score_drawdown_floor: "0.02"
+  grid:
+    entry_lookback: [15, 20, 30]
+    exit_lookback: [7, 10, 15]
+    stop_atr: ["1.5", "2.0", "2.5"]
+  gates:
+    min_trades: 100
+    min_profit_factor: "1.2"
+    stress_cost_multiplier: "2"
+    min_efficiency: "0.50"
+    max_drawdown: "0.10"
+    neighbour_min_profit_factor: "1.0"
+    neighbour_min_ratio: "0.75"
+  monte_carlo:
+    runs: 10000
+    trades_per_run: 100
+    seed: 20261222
+    streak_probability: "0.05"

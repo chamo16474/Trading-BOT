@@ -1,0 +1,44 @@
+# Shared defaults. Each mode file overrides only what differs.
+# Unknown keys and out-of-range values stop startup.
+symbols: [BTCUSDT, ETHUSDT]
+
+strategy:
+  name: donchian_breakout
+  entry_timeframe: 4h
+  trend_timeframe: 1d
+  trend_sma: 200
+  entry_lookback: 20
+  exit_lookback: 10
+  atr_period: 20
+  stop_atr: "2.0"
+  take_profit_r: "3.0"
+  entry_buffer: "0.002"
+
+costs:
+  taker_fee: "0.001"
+  round_trip_slippage: "0.0005"
+  max_cost_in_r: "0.10"
+  fees_in_bnb: false
+
+risk:
+  risk_pct: "0.01"
+  max_position_pct: "0.20"
+  max_exposure_pct: "0.40"
+  cash_use_pct: "0.98"
+  protection_notional_margin: "1.05"
+  max_open_positions: 2
+  daily_loss_pct: "0.02"
+  weekly_loss_pct: "0.05"
+  max_drawdown_pct: "0.15"
+  drawdown_breaker: true       # only backtests may switch this off
+  max_losing_streak: null      # set from the Phase 4 simulation
+  max_orders_per_minute: 10
+  max_orders_per_day: 100
+  max_rejects: 5
+  reject_window_s: 300
+  cooldown_s: 0
+  max_data_age_s: 10
+  max_clock_offset_ms: 500
+  max_spread_pct: "0.001"
+  max_price_deviation_pct: "0.01"
+  min_depth_ratio: "1.0"
